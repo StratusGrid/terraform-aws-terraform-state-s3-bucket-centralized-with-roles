@@ -11,6 +11,8 @@ resource "aws_dynamodb_table" "remote_state_backend" {
   hash_key = "LockID"
   name     = "${var.name_prefix}-remote-state-backend${var.name_suffix}"
 
+  deletion_protection_enabled = var.dynamodb_table_deletion_protection_enabled
+
   point_in_time_recovery {
     enabled = true
   }
