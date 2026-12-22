@@ -79,6 +79,12 @@ variable "dynamodb_table_billing_type" {
   }
 }
 
+variable "dynamodb_table_deletion_protection_enabled" {
+  description = "Set to true to protect the production state lock table from deletion. Disable protection in a separate apply before intentional deletion."
+  type        = bool
+  default     = false
+}
+
 variable "dynamodb_table_read_capacity" {
   description = "Defines the number of read units for the state locking and consistency table. If the dynamodb_table_billing_type is PROVISIONED, this field is required."
   type        = number
